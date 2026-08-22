@@ -28,17 +28,6 @@ export default function DressCode() {
             <span key={color} className="dresscode__swatch" style={{ backgroundColor: color }} />
           ))}
         </div>
-
-        {env.dresscodeReferencesUrl && (
-          <a
-            href={env.dresscodeReferencesUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-outline"
-          >
-            {t('dresscode.references')}
-          </a>
-        )}
       </div>
 
       <LaceDivider />

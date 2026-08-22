@@ -18,6 +18,9 @@ export default function Location() {
       </div>
 
       <h3 className="location__name">{env.venueName || '—'}</h3>
+      {env.venueAddress && (
+        <p className="location__address">{env.venueAddress}</p>
+      )}
 
       {env.venueMapUrl && (
         <a

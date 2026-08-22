@@ -1,24 +1,50 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { env } from '../config/env'
 import LaceDivider from './LaceDivider'
 import LanguageSwitcher from './LanguageSwitcher'
 
+const PLAY_DURATION_MS = 2 * 60 * 1000
+
 export default function Hero() {
   const { t } = useTranslation()
   const audioRef = useRef<HTMLAudioElement>(null)
+  const stopTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const [playing, setPlaying] = useState(false)
 
-  const toggleMusic = () => {
-    const audio = audioRef.current
-    if (!audio || !env.musicUrl) return
-    if (playing) {
-      audio.pause()
-      setPlaying(false)
-    } else {
-      audio.play().then(() => setPlaying(true)).catch(() => {})
+  const clearStopTimeout = () => {
+    if (stopTimeoutRef.current) {
+      clearTimeout(stopTimeoutRef.current)
+      stopTimeoutRef.current = null
     }
   }
+
+  const stopMusic = () => {
+    const audio = audioRef.current
+    if (audio) audio.pause()
+    setPlaying(false)
+    clearStopTimeout()
+  }
+
+  const startMusic = () => {
+    const audio = audioRef.current
+    if (!audio || !env.musicUrl) return
+
+    clearStopTimeout()
+    audio.currentTime = 0
+    audio
+      .play()
+      .then(() => {
+        setPlaying(true)
+        stopTimeoutRef.current = setTimeout(stopMusic, PLAY_DURATION_MS)
+      })
+      .catch(() => setPlaying(false))
+  }
+
+  useEffect(() => {
+    startMusic()
+    return clearStopTimeout
+  }, [])
 
   return (
     <section className="hero">
@@ -44,7 +70,7 @@ export default function Hero() {
         <button
           type="button"
           className={`hero__vinyl ${playing ? 'hero__vinyl--playing' : ''}`}
-          onClick={toggleMusic}
+          onClick={startMusic}
           aria-label="Play music"
         >
           <svg viewBox="0 0 80 80" className="hero__vinyl-icon">
@@ -58,7 +84,7 @@ export default function Hero() {
         <p className="hero__music-hint">{t('hero.musicHint')}</p>
       </div>
 
-      {env.musicUrl && <audio ref={audioRef} src={env.musicUrl} loop />}
+      {env.musicUrl && <audio ref={audioRef} src={env.musicUrl} />}
 
       <LaceDivider />
     </section>

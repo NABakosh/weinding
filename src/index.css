@@ -9,6 +9,7 @@
   --color-text-muted: #5a5a5a;
   --color-white: #ffffff;
   --font-script: 'Great Vibes', cursive;
+  --font-script-kk: 'Marck Script', cursive;
   --font-serif: 'Cormorant Garamond', Georgia, serif;
   --font-sans: 'Montserrat', sans-serif;
   --site-width: 420px;
@@ -25,6 +26,10 @@
 
 html {
   scroll-behavior: smooth;
+}
+
+html[lang='kk'] {
+  --font-script: var(--font-script-kk);
 }
 
 body {
@@ -421,7 +426,15 @@ body {
   font-size: 36px;
   font-weight: 400;
   color: var(--color-green);
+  margin-bottom: 8px;
+}
+
+.location__address {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  color: var(--color-text-muted);
   margin-bottom: 20px;
+  line-height: 1.5;
 }
 
 /* ── Program ── */

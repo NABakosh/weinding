@@ -4,10 +4,8 @@ export const env = {
   weddingDate: import.meta.env.VITE_WEDDING_DATE || '',
   weddingTime: import.meta.env.VITE_WEDDING_TIME || '',
   venueName: import.meta.env.VITE_VENUE_NAME || '',
+  venueAddress: import.meta.env.VITE_VENUE_ADDRESS || '',
   venueMapUrl: import.meta.env.VITE_VENUE_MAP_URL || '',
-  contactName: import.meta.env.VITE_CONTACT_NAME || '',
-  contactLink: import.meta.env.VITE_CONTACT_LINK || '',
-  dresscodeReferencesUrl: import.meta.env.VITE_DRESSCODE_REFERENCES_URL || '',
   musicUrl: import.meta.env.VITE_MUSIC_URL || '',
 
   // MAIN_HERO_IMAGE — ГЛАВНОЕ ФОТО МОЛОДОЖЁНОВ (ОВАЛЬНАЯ РАМКА)
@@ -23,18 +21,18 @@ export const env = {
 
   program: [
     {
-      time: import.meta.env.VITE_PROGRAM_TIME_1 || '15:30',
+      time: import.meta.env.VITE_PROGRAM_TIME_1 || '',
       event: import.meta.env.VITE_PROGRAM_EVENT_1 || '',
     },
     {
-      time: import.meta.env.VITE_PROGRAM_TIME_2 || '16:00',
+      time: import.meta.env.VITE_PROGRAM_TIME_2 || '',
       event: import.meta.env.VITE_PROGRAM_EVENT_2 || '',
     },
     {
-      time: import.meta.env.VITE_PROGRAM_TIME_3 || '22:30',
+      time: import.meta.env.VITE_PROGRAM_TIME_3 || '',
       event: import.meta.env.VITE_PROGRAM_EVENT_3 || '',
     },
-  ],
+  ].filter((item) => item.time && item.event),
 } as const
 
 export function getWeddingDateTime(): Date | null {
